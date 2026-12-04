@@ -25,7 +25,7 @@ cp assets/mTAB.icns "$APP/Contents/Resources/AppIcon.icns"
 for l in fr en es it; do mkdir -p "$APP/Contents/Resources/$l.lproj"; done
 
 rm -rf "$DIST"
-DIST="$DIST" /Volumes/SKYRIM/TOOLS/MAC/_tools/notarize_app.sh "$APP"
+DIST="$DIST" "/Volumes/OWC 6To/TAF/DEV/_TOOLS/notarize_app.sh" "$APP"
 ASSET="mTAB-$VERSION-macOS.zip"
 mv "$DIST/mTAB.zip" "$DIST/$ASSET"
 (cd "$DIST" && shasum -a 256 "$ASSET" > "$ASSET.sha256")
