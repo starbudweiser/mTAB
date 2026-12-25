@@ -31,7 +31,9 @@ final class Updater: ObservableObject {
     func tick() {
         let busy = Switcher.shared.isOpen
         let last = UserDefaults.standard.object(forKey: "updateLastCheck") as? Date ?? .distantPast
-        if state == .idle || state == .upToDate, Date().timeIntervalSince(last) > interval, autoUpdate {
+        var failed = false
+        if case .failed = state { failed = true }   // un échec (réseau coupé…) ne doit pas arrêter les recherches
+        if state == .idle || state == .upToDate || failed, Date().timeIntervalSince(last) > interval, autoUpdate {
             Task { await check() }
         }
         if autoUpdate, !busy, case .available = state { Task { await install() } }

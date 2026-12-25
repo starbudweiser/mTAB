@@ -15,15 +15,15 @@ enum CLI {
             }
             return true
         case "--focus":
-            guard args.count > 1, let id = UInt32(args[1]) else { fputs("usage : mtab --focus <id>\n", stderr); exit(2) }
+            guard args.count > 1, let id = UInt32(args[1]) else { fputs(L("cli.usage") + "\n", stderr); exit(2) }
             let ok: Bool = MainActor.assumeIsolated {
                 guard let w = WindowList.fetch(nil).first(where: { $0.id == id }) else { return false }
                 WinActions.focus(w); return true
             }
-            if !ok { fputs("fenêtre \(id) introuvable\n", stderr); exit(1) }
+            if !ok { fputs(L("cli.notFound", String(id)) + "\n", stderr); exit(1) }
             return true
         case "--help", "-h":
-            print("mtab --list           liste les fenêtres (JSON)\nmtab --focus <id>     active une fenêtre\nmtab --settings       ouvre les réglages (au lancement de l'appli)")
+            print(L("cli.help"))
             return true
         default: return false
         }

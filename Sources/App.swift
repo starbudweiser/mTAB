@@ -127,6 +127,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 @main
 struct MTABMain {
     static func main() {
+        // Lancée par le lien symbolique « mtab », l'appli ne retrouve pas son paquet (donc ni ses réglages ni ses
+        // exceptions) : elle se relance par son vrai chemin.
+        if Bundle.main.bundleIdentifier == nil, let exe = Bundle.main.executablePath {
+            let real = URL(fileURLWithPath: exe).resolvingSymlinksInPath().path
+            if real != exe { execv(real, CommandLine.unsafeArgv) }
+        }
         if CLI.handle(Array(CommandLine.arguments.dropFirst())) { return }
         MainActor.assumeIsolated {
             let app = NSApplication.shared

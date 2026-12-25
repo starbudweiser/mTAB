@@ -66,8 +66,9 @@ enum Demo {
             w.minimized = i == 3; w.onCurrentSpace = i != 5; w.spaceNumber = i == 5 ? 2 : nil
             wins.append(w); thumbs[w.id] = thumb(it.3, i)
         }
-        Prefs.shared.d.style = style; Prefs.shared.d.preview = false
         Switcher.shared.present(wins, Shortcut(mods: 0x100000, key: 48), reverse: false, demoThumbs: thumbs)
+        // sur le modèle seulement : la démonstration ne doit pas écraser les réglages enregistrés
+        Switcher.shared.model.style = style; Switcher.shared.previewOn = false
         Switcher.shared.model.screen = CGSize(width: 1200, height: 820)   // taille d’écran de référence pour les captures
         Switcher.shared.model.selected = 1
     }

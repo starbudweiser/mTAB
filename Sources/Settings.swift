@@ -104,6 +104,10 @@ struct SettingsView: View {
         .background(Socle.C.bg)
         .onReceive(poll) { _ in ax = AXIsProcessTrusted(); sc = CGPreflightScreenCaptureAccess() }
         .onDisappear { stopRecording() }
+        // l'enregistrement suspend tous les raccourcis : il s'arrête dès qu'on quitte la fenêtre ou l'onglet
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didResignKeyNotification)) { _ in stopRecording() }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didResignActiveNotification)) { _ in stopRecording() }
+        .onChange(of: tab) { _, _ in stopRecording() }
     }
 
     private var sidebar: some View {
@@ -200,7 +204,7 @@ struct SettingsView: View {
                 Button(recording == s.id ? L("sc.recording") : L("sc.record")) { startRecording(s.id) }
                     .buttonStyle(SocleButtonStyle(.secondary, height: Socle.M.sizeControl)).fixedSize()
                 if prefs.d.shortcuts.count > 1 {
-                    Button(L("sc.remove")) { prefs.d.shortcuts.removeAll { $0.id == s.id } }
+                    Button(L("sc.remove")) { if recording == s.id { stopRecording() }; prefs.d.shortcuts.removeAll { $0.id == s.id } }
                         .buttonStyle(SocleButtonStyle(.tertiary, height: Socle.M.sizeControl)).fixedSize()
                 }
             }
@@ -277,7 +281,7 @@ struct SettingsView: View {
             Text("mtab --list\nmtab --focus <id>").socle(Socle.T.mono).socleValue()
                 .padding(Socle.M.space3).frame(maxWidth: .infinity, alignment: .leading).background(Socle.C.bgSunken)
             Button(L("cli.copy")) {
-                let cmd = "sudo ln -sf \"\(Bundle.main.executablePath ?? "")\" /usr/local/bin/mtab"
+                let cmd = "sudo mkdir -p /usr/local/bin && sudo ln -sf \"\(Bundle.main.executablePath ?? "")\" /usr/local/bin/mtab"
                 NSPasteboard.general.clearContents(); NSPasteboard.general.setString(cmd, forType: .string)
                 cliMsg = L("cli.copied")
             }.buttonStyle(SocleButtonStyle(.secondary))
