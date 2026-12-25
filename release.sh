@@ -1,6 +1,6 @@
 #!/bin/zsh
 # Publie une version : compile, notarise (Apple), zippe puis crée la release GitHub.
-# Usage : ./release.sh [--notes "texte"]   — la version vient de CFBundleShortVersionString (Resources/Info.plist).
+# Usage : ./release.sh --notes "texte" (obligatoire)   — la version vient de CFBundleShortVersionString (Resources/Info.plist).
 set -euo pipefail
 cd "$(dirname "$0")"
 VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' Resources/Info.plist)"
@@ -8,6 +8,7 @@ TAG="v$VERSION"
 DIST="$PWD/dist"
 NOTES=""
 [ "${1:-}" = "--notes" ] && NOTES="${2:-}"
+[ -n "$NOTES" ] || { echo "Notes de version obligatoires : ./release.sh --notes \"texte\" (blocs <!-- notes:fr -->, en, es, it)." >&2; exit 1; }
 git diff --quiet && git diff --cached --quiet || { echo "Modifications non commitées : commiter avant la release." >&2; exit 1; }
 ! git rev-parse "$TAG" >/dev/null 2>&1 || { echo "La version $TAG existe déjà." >&2; exit 1; }
 git fetch -q origin main
@@ -30,25 +31,6 @@ ASSET="mTAB-$VERSION-macOS.zip"
 mv "$DIST/mTAB.zip" "$DIST/$ASSET"
 (cd "$DIST" && shasum -a 256 "$ASSET" > "$ASSET.sha256")
 
-if [ -z "$NOTES" ]; then
-  NOTES_FILE="$DIST/notes.md"
-  cat > "$NOTES_FILE" <<NOTES_EOF
-<!-- notes:fr -->
-## $VERSION
-- Fenêtre « À propos » : mention de la collection DESKTOP MAC TOOLKIT, licence MIT. README et licence ajoutés.
-<!-- notes:en -->
-## $VERSION
-- About window now mentions the DESKTOP MAC TOOLKIT collection and the MIT license. README and license added.
-<!-- notes:es -->
-## $VERSION
-- La ventana «Acerca de» menciona ahora la colección DESKTOP MAC TOOLKIT y la licencia MIT. README y licencia añadidos.
-<!-- notes:it -->
-## $VERSION
-- La finestra «Informazioni» menziona ora la collezione DESKTOP MAC TOOLKIT e la licenza MIT. README e licenza aggiunti.
-NOTES_EOF
-  NOTES_ARGS=(--notes-file "$NOTES_FILE")
-else NOTES_ARGS=(--notes "$NOTES"); fi
-
 git tag "$TAG" && git push -q origin "$TAG"
-gh release create "$TAG" "$DIST/$ASSET" "$DIST/$ASSET.sha256" --title "mTAB $VERSION" "${NOTES_ARGS[@]}"
+gh release create "$TAG" "$DIST/$ASSET" "$DIST/$ASSET.sha256" --title "mTAB $VERSION" --notes "$NOTES"
 echo "✓ https://github.com/starbudweiser/mTAB/releases/tag/$TAG"

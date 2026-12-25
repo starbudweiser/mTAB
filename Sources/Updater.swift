@@ -118,7 +118,7 @@ final class Updater: ObservableObject {
         let body = """
         #!/bin/sh
         while kill -0 \(ProcessInfo.processInfo.processIdentifier) 2>/dev/null; do sleep 0.3; done
-        rm -rf "\(target)" && /usr/bin/ditto "\(new.path)" "\(target)" && /usr/bin/open -g "\(target)"
+        rm -rf "\(target)" && /usr/bin/ditto "\(new.path)" "\(target)" && { \(relaunchCommand(target: target, service: Service.runsAsService ? Service.label : nil)); }
         rm -rf "\(work.path)"
         """
         try body.write(to: script, atomically: true, encoding: .utf8)
@@ -129,6 +129,14 @@ final class Updater: ObservableObject {
         try p.run()
         NSApp.terminate(nil)
         DispatchQueue.main.asyncAfter(deadline: .now() + 1) { exit(0) }     // terminate() peut rester sans effet derrière une fenêtre modale
+    }
+
+    /// En mode service, la nouvelle version repart sous launchd (sinon elle n'est plus relancée après un arrêt
+    /// inattendu) ; `open -g`, sans prendre le premier plan, hors service ou si launchd refuse.
+    nonisolated static func relaunchCommand(target: String, service: String?) -> String {
+        let open = "/usr/bin/open -g \"\(target)\""
+        guard let service else { return open }
+        return "/bin/launchctl kickstart \"gui/\(getuid())/\(service)\" || \(open)"
     }
 
     @discardableResult
