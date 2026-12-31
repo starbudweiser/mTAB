@@ -9,7 +9,18 @@ mTAB est un sélecteur de fenêtres. Il montre toutes les fenêtres de toutes le
 1. Téléchargez `mTAB-<version>-macOS.zip` sur la page [Releases](https://github.com/starbudweiser/mTAB/releases).
 2. Décompressez-le et glissez `mTAB.app` dans Applications.
 3. Ouvrez l'appli. La fenêtre Réglages s'affiche au premier lancement.
-4. Dans Général, carte Autorisations, accordez l'Accessibilité (raccourcis, actions) puis l'Enregistrement de l'écran (aperçus).
+4. Dans Général, carte Autorisations, autorisez le contrôle du Mac (raccourcis, actions) puis l'Enregistrement de l'écran (aperçus).
+
+### Autoriser le contrôle du Mac
+
+Avec macOS 27.3 ou plus récent, un petit panneau affiche les étapes. Cliquez sur « Ouvrir Réglages Système » : le volet « Ignorer les protections du système et des apps » s'ouvre et le panneau reste à côté.
+
+1. Cliquez sur +, puis sur mTAB sous « Demande récente ».
+2. Choisissez « Ignorer les protections système ». « Choisir des apps » ne suffit pas : mTAB ne recevrait pas ses raccourcis.
+3. Validez chaque avertissement rouge, puis cliquez sur « Permettre d'ignorer les protections du système et des apps ».
+4. Entrez votre mot de passe si macOS le demande.
+
+Avant macOS 27.3, activez mTAB dans Réglages Système > Confidentialité et sécurité > Accessibilité. Une autorisation donnée avant la mise à jour vers macOS 27.3 reste valable.
 
 ## Le sélecteur
 
@@ -89,7 +100,7 @@ mtab --help
 
 | Problème | À vérifier |
 | --- | --- |
-| Le raccourci ne répond pas | Autorisation Accessibilité, exception de l'appli au premier plan |
+| Le raccourci ne répond pas | Autorisation de contrôler le Mac, exception de l'appli au premier plan |
 | Pas d'aperçus | Autorisation Enregistrement de l'écran |
 | Une fenêtre manque | Filtres du raccourci, exceptions |
 | Réglages introuvables | Ouvrez mTAB une seconde fois |

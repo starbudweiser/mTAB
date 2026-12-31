@@ -77,6 +77,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         term.resume(); termSource = term
         buildMenu()
         Prefs.shared.d = Prefs.shared.d // applique thème et présence
+        SystemAccess.setUp(lang: { SystemAccess.codes[Lang.index] }, why: LAll("perm.ax.guide"))
         Hotkeys.shared.start()
         Timer.scheduledTimer(withTimeInterval: 600, repeats: true) { _ in MainActor.assumeIsolated { Updater.shared.tick() } }
         DispatchQueue.main.asyncAfter(deadline: .now() + 20) { Updater.shared.tick() }
@@ -94,7 +95,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // préchauffe le cache d'aperçus, sans bloquer le démarrage
         DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
             Task { @MainActor in
-                if AXIsProcessTrusted() { await Thumbs.shared.refresh(WindowList.fetch(nil).map(\.id), into: nil) }
+                if SystemAccess.isFull { await Thumbs.shared.refresh(WindowList.fetch(nil).map(\.id), into: nil) }
             }
         }
     }

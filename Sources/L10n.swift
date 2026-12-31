@@ -11,6 +11,9 @@ enum Lang {
     }()
 }
 
+/// Les quatre langues d'un texte, pour un module commun.
+func LAll(_ key: String) -> [String] { table[key] ?? [] }
+
 func L(_ key: String, _ args: CVarArg...) -> String {
     guard let row = table[key] else { return key }
     let s = row[Lang.index]
@@ -124,8 +127,9 @@ private let table: [String: [String]] = [
     "ex.none": ["Aucune exception.", "No exceptions.", "Sin excepciones.", "Nessuna eccezione."],
     "sec.perm": ["Autorisations", "Permissions", "Permisos", "Autorizzazioni"],
     "sec.perm.sub": ["mTAB n'envoie rien : tout reste sur votre Mac.", "mTAB sends nothing: everything stays on your Mac.", "mTAB no envía nada: todo se queda en su Mac.", "mTAB non invia nulla: tutto resta sul tuo Mac."],
-    "perm.ax": ["Accessibilité", "Accessibility", "Accesibilidad", "Accessibilità"],
+    "perm.ax": ["Contrôle du Mac", "Control of the Mac", "Control del Mac", "Controllo del Mac"],
     "perm.ax.why": ["Pour capter les raccourcis et agir sur les fenêtres.", "To capture shortcuts and act on windows.", "Para captar los atajos y actuar sobre las ventanas.", "Per catturare le scorciatoie e agire sulle finestre."],
+    "perm.ax.guide": ["mTAB s'en sert pour capter ses raccourcis clavier et agir sur les fenêtres.", "mTAB uses it to catch its keyboard shortcuts and act on windows.", "mTAB lo usa para captar sus atajos de teclado y actuar sobre las ventanas.", "mTAB lo usa per catturare le sue scorciatoie da tastiera e agire sulle finestre."],
     "perm.sc": ["Enregistrement de l'écran", "Screen Recording", "Grabación de pantalla", "Registrazione schermo"],
     "perm.sc.why": ["Pour les aperçus des fenêtres.", "For window previews.", "Para las vistas previas de las ventanas.", "Per le anteprime delle finestre."],
     "perm.ok": ["Accordée", "Granted", "Concedido", "Concesso"],

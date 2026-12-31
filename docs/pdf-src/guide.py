@@ -17,8 +17,8 @@ d.add(title(("Démarrer", "Start"), ("Installation", "Installation")) +
               "Unzip it and move <code>mTAB.app</code> to your Applications folder."),
              ("Ouvrez l'appli. Au premier lancement, la fenêtre Réglages s'affiche.",
               "Open the app. On the first launch, the Settings window appears."),
-             ("Dans <b>Général</b>, carte <b>Autorisations</b>, cliquez sur Autoriser pour l'Accessibilité puis pour l'Enregistrement de l'écran.",
-              "In <b>General</b>, under <b>Permissions</b>, click Allow for Accessibility, then for Screen Recording.")]) +
+             ("Dans <b>Général</b>, carte <b>Autorisations</b>, cliquez sur Autoriser pour le contrôle du Mac (un panneau donne les étapes) puis pour l'Enregistrement de l'écran.",
+              "In <b>General</b>, under <b>Permissions</b>, click Allow for control of the Mac (a panel gives the steps), then for Screen Recording.")]) +
       shot("general", ("Démarrage et autorisations.", "Startup and permissions."), width="82%"),
       ("Démarrer", "Start"))
 
@@ -121,7 +121,7 @@ d.add(title(("Terminal", "Terminal"), ("La commande mtab", "The mtab command")) 
              (["<code>mtab --help</code>", "Affiche l'aide"], ["<code>mtab --help</code>", "Shows help"])]) +
       h3(("Dépannage", "Troubleshooting")) +
       table((["Problème", "À vérifier"], ["Problem", "Check"]),
-            [(["Le raccourci ne répond pas", "L'autorisation Accessibilité, et l'exception de l'appli au premier plan"], ["The shortcut does nothing", "The Accessibility permission, and the frontmost app's exception"]),
+            [(["Le raccourci ne répond pas", "L'autorisation de contrôler le Mac, et l'exception de l'appli au premier plan"], ["The shortcut does nothing", "The permission to control the Mac, and the frontmost app's exception"]),
              (["Vignettes sans aperçu", "L'autorisation Enregistrement de l'écran"], ["No window previews", "The Screen Recording permission"]),
              (["Une fenêtre manque", "Les filtres du raccourci et les exceptions"], ["A window is missing", "The shortcut's filters and the exceptions"]),
              (["Réglages introuvables", "Ouvrez mTAB une seconde fois : la fenêtre Réglages s'affiche"], ["Cannot find Settings", "Open mTAB a second time: the Settings window appears"])]),

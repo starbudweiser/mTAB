@@ -32,7 +32,7 @@ Hold a shortcut (by default ⌘⇥) and mTAB shows a switcher with all open wind
 ## Requirements
 
 - macOS 14 (Sonoma) or later, Apple Silicon.
-- Accessibility permission (to capture shortcuts and act on windows) and Screen Recording permission (for window previews). mTAB sends nothing off your Mac.
+- Permission to control the Mac (to capture shortcuts and act on windows) and Screen Recording permission (for window previews). On macOS 27.3 or later, the first one is under System Settings › Privacy & Security › System & App Protection Override; mTAB shows the steps. mTAB sends nothing off your Mac.
 
 ## Installation
 
@@ -65,7 +65,7 @@ mTAB est réalisé par Starbudweiser & Claude Code (Anthropic) et fait partie du
 
 Fonctions : raccourcis multiples avec filtres (applis, Spaces, écrans, fenêtres réduites ou masquées), styles vignettes / icônes / titres, recherche, actions sur la fenêtre sélectionnée (fermer, réduire, plein écran, quitter, masquer), balayage à trois doigts, exceptions par appli, icône de barre de menus ou Dock, lancement à l'ouverture de session, ligne de commande (`mtab --list`, `mtab --focus <id>`), interface en 4 langues et mise à jour automatique.
 
-Configuration requise : macOS 14 ou plus récent, Apple Silicon ; autorisations Accessibilité et Enregistrement de l'écran. Installation : télécharger le zip depuis la page [Releases](https://github.com/starbudweiser/mTAB/releases), déplacer `mTAB.app` dans Applications. Application signée et notarisée.
+Configuration requise : macOS 14 ou plus récent, Apple Silicon ; autorisations de contrôler le Mac (« Ignorer les protections du système et des apps » depuis macOS 27.3, « Accessibilité » avant) et d'enregistrer l'écran. Installation : télécharger le zip depuis la page [Releases](https://github.com/starbudweiser/mTAB/releases), déplacer `mTAB.app` dans Applications. Application signée et notarisée.
 
 ## Support / Soutenir
 

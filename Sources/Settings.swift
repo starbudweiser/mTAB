@@ -75,7 +75,7 @@ enum SettingsTab: String, CaseIterable, Identifiable {
 struct SettingsView: View {
     @ObservedObject var prefs = Prefs.shared
     @State private var tab: SettingsTab = .look
-    @State private var ax = AXIsProcessTrusted()
+    @State private var ax = SystemAccess.isFull
     @State private var sc = CGPreflightScreenCaptureAccess()
     @State private var service = Service.isInstalled
     @State private var login = SMAppService.mainApp.status == .enabled
@@ -102,7 +102,7 @@ struct SettingsView: View {
             }
         }
         .background(Socle.C.bg)
-        .onReceive(poll) { _ in ax = AXIsProcessTrusted(); sc = CGPreflightScreenCaptureAccess() }
+        .onReceive(poll) { _ in ax = SystemAccess.isFull; sc = CGPreflightScreenCaptureAccess() }
         .onDisappear { stopRecording() }
         // l'enregistrement suspend tous les raccourcis : il s'arrête dès qu'on quitte la fenêtre ou l'onglet
         .onReceive(NotificationCenter.default.publisher(for: NSWindow.didResignKeyNotification)) { _ in stopRecording() }
@@ -271,8 +271,7 @@ struct SettingsView: View {
         }
         Card(title: L("sec.perm"), sub: L("sec.perm.sub")) {
             permRow(L("perm.ax"), L("perm.ax.why"), ax) {
-                AXIsProcessTrustedWithOptions(["AXTrustedCheckOptionPrompt": true] as CFDictionary)
-                open("Privacy_Accessibility")
+                SystemAccess.request(opensPane: true)
             }
             permRow(L("perm.sc"), L("perm.sc.why"), sc) { CGRequestScreenCaptureAccess(); open("Privacy_ScreenCapture") }
         }

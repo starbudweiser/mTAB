@@ -9,7 +9,18 @@ mTAB is a window switcher. It shows every window of every app, with previews, se
 1. Download `mTAB-<version>-macOS.zip` from the [Releases](https://github.com/starbudweiser/mTAB/releases) page.
 2. Unzip it and move `mTAB.app` to Applications.
 3. Open the app. The Settings window appears on the first launch.
-4. In General, under Permissions, grant Accessibility (shortcuts, actions), then Screen Recording (previews).
+4. In General, under Permissions, allow control of the Mac (shortcuts, actions), then Screen Recording (previews).
+
+### Allow control of the Mac
+
+On macOS 27.3 or later, a small panel shows the steps. Click "Open System Settings": the "System & App Protection Override" pane opens and the panel stays beside it.
+
+1. Click +, then mTAB under "Recently Requested".
+2. Choose "Override System Protections". "Choose Apps" is not enough: mTAB would not receive its shortcuts.
+3. Accept each red warning, then click "Allow System & App Protection Override".
+4. Enter your password if macOS asks for it.
+
+Before macOS 27.3, turn mTAB on in System Settings > Privacy & Security > Accessibility. A permission given before updating to macOS 27.3 stays valid.
 
 ## The switcher
 
@@ -89,7 +100,7 @@ mtab --help
 
 | Problem | Check |
 | --- | --- |
-| The shortcut does nothing | Accessibility permission, the frontmost app's exception |
+| The shortcut does nothing | Permission to control the Mac, the frontmost app's exception |
 | No previews | Screen Recording permission |
 | A window is missing | The shortcut's filters, the exceptions |
 | Cannot find Settings | Open mTAB a second time |

@@ -51,13 +51,13 @@ d.opener("3", ("En bref", "At a glance"),
 d.add(title(("En bref", "At a glance"), ("Fiche technique", "Facts and limits")) +
       table((["Sujet", "Détail"], ["Topic", "Detail"]),
             [(["Système", "macOS 14 ou plus, Apple Silicon"], ["System", "macOS 14 or later, Apple Silicon"]),
-             (["Autorisations", "Accessibilité et Enregistrement de l'écran"], ["Permissions", "Accessibility and Screen Recording"]),
+             (["Autorisations", "Contrôle du Mac et Enregistrement de l'écran"], ["Permissions", "Control of the Mac and Screen Recording"]),
              (["Langues", "français, anglais, espagnol, italien, selon la langue du système"], ["Languages", "French, English, Spanish, Italian, following the system language"]),
              (["Ligne de commande", "<code>mtab --list</code> et <code>mtab --focus &lt;id&gt;</code>"], ["Command line", "<code>mtab --list</code> and <code>mtab --focus &lt;id&gt;</code>"]),
              (["Distribution", "application signée et notarisée, mises à jour par GitHub"], ["Distribution", "signed and notarized app, updates through GitHub"])]) +
       h3(("Les limites", "Limits")) +
-      bullets([("Sans l'autorisation Accessibilité, les raccourcis ne répondent pas. Sans l'Enregistrement de l'écran, les vignettes montrent l'icône de l'appli.",
-                "Without Accessibility, the shortcuts do not respond. Without Screen Recording, thumbnails show the app icon."),
+      bullets([("Sans l'autorisation de contrôler le Mac, les raccourcis ne répondent pas. Sans l'Enregistrement de l'écran, les vignettes montrent l'icône de l'appli.",
+                "Without permission to control the Mac, the shortcuts do not respond. Without Screen Recording, thumbnails show the app icon."),
                ("L'aperçu en taille réelle ne concerne que les fenêtres visibles sur le Space actuel.",
                 "The full-size preview only covers visible windows on the current Space."),
                ("mTAB s'appuie sur des fonctions non publiques de macOS : une mise à jour du système peut demander une mise à jour de l'appli.",

@@ -1,4 +1,4 @@
-// Raccourcis globaux : tap d'événements (Accessibilité). Gère l'ouverture, la navigation, la recherche et le relâchement.
+// Raccourcis globaux : tap d'événements (accès complet au Mac). Gère l'ouverture, la navigation, la recherche et le relâchement.
 import AppKit
 import CoreGraphics
 
@@ -9,7 +9,7 @@ final class Hotkeys {
     private var tap: CFMachPort?
     private var retry: Timer?
 
-    /// Installe le tap ; tant que l'autorisation Accessibilité manque, réessaie toutes les 2 s.
+    /// Installe le tap ; tant que l'accès complet au Mac manque, réessaie toutes les 2 s.
     func start() {
         if install() { return }
         retry?.invalidate()
@@ -20,7 +20,7 @@ final class Hotkeys {
 
     private func install() -> Bool {
         if tap != nil { return true }
-        guard AXIsProcessTrusted() else { return false }
+        guard SystemAccess.isFull else { return false }
         let mask: CGEventMask = (1 << CGEventType.keyDown.rawValue) | (1 << CGEventType.keyUp.rawValue) | (1 << CGEventType.flagsChanged.rawValue)
         guard let t = CGEvent.tapCreate(tap: .cgSessionEventTap, place: .headInsertEventTap, options: .defaultTap, eventsOfInterest: mask,
                                         callback: hotkeyCallback, userInfo: nil) else { return false }
